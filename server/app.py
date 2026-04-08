@@ -41,3 +41,14 @@ def step(payload: dict[str, Any]) -> dict[str, Any]:
         "done": done,
         "info": info,
     }
+
+
+def main():
+    import uvicorn
+
+    # This tells the server to run on the Hugging Face port
+    uvicorn.run("server.app:app", host="0.0.0.0", port=7860)
+
+
+if __name__ == "__main__":
+    main()

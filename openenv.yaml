@@ -1,0 +1,16 @@
+name: CustomerSupportEnv
+description: Deterministic customer support triage and resolution environment for a headless OpenEnv workflow.
+version: 1.0.0
+tasks:
+  - id: task_1_easy_tagging
+    name: Task 1 (Easy): Tagging
+    description: Given a simple refund request, apply the Refund tag and close the ticket.
+    difficulty: easy
+  - id: task_2_medium_triage
+    name: Task 2 (Medium): Triage
+    description: Given an angry email, reassign the ticket to Escalations and draft a polite holding reply before closing.
+    difficulty: medium
+  - id: task_3_hard_resolution
+    name: Task 3 (Hard): Multi-step Resolution
+    description: Check the internal policy dictionary, deny an out-of-window refund, draft a strict but polite reply, tag Policy_Denied, and close the ticket.
+    difficulty: hard

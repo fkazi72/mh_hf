@@ -105,10 +105,10 @@ def _run_task(env: CustomerSupportEnv, client: OpenAI, task_name: str) -> None:
                 observation, reward, done, info = env.step(action)
                 rewards.append(float(reward))
                 score = float(reward)
-                success = bool(done) and score >= 1.0
+                success = bool(done) and score >= 0.99
                 error = info.get("last_action_error")
             except Exception as exc:
-                reward = rewards[-1] if rewards else 0.0
+                reward = rewards[-1] if rewards else 0.01
                 done = False
                 error = str(exc)
                 rewards.append(float(reward))

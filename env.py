@@ -270,30 +270,30 @@ class CustomerSupportEnv:
     def _grade_task_one(self, state: TaskState) -> Tuple[float, bool, str, Dict[str, Any]]:
         tag_correct = state.definition.expected_tag in state.tags
         if state.closed and not tag_correct:
-            return 0.0, True, "closed_without_required_tag", {"tag_correct": False, "closed": True}
+            return 0.01, True, "closed_without_required_tag", {"tag_correct": False, "closed": True}
         if state.closed and tag_correct:
-            return 1.0, True, "task_complete", {"tag_correct": True, "closed": True}
+            return 0.99, True, "task_complete", {"tag_correct": True, "closed": True}
         if tag_correct:
             return 0.5, False, "refund_tag_applied", {"tag_correct": True, "closed": False}
-        return 0.0, False, "awaiting_refund_tag", {"tag_correct": False, "closed": False}
+        return 0.01, False, "awaiting_refund_tag", {"tag_correct": False, "closed": False}
 
     def _grade_task_two(self, state: TaskState) -> Tuple[float, bool, str, Dict[str, Any]]:
         reply_ok = self._looks_like_holding_reply(state.reply)
         queue_ok = state.current_queue == state.definition.expected_queue
-        score = 0.0
+        score = 0.01
         if reply_ok:
             score += 0.45
         if queue_ok:
             score += 0.4
         if state.closed:
             if not reply_ok:
-                return 0.0, True, "closed_without_reply", {
+                return 0.01, True, "closed_without_reply", {
                     "reply_ok": False,
                     "queue_ok": queue_ok,
                     "closed": True,
                 }
             if reply_ok and queue_ok:
-                return 1.0, True, "task_complete", {
+                return 0.99, True, "task_complete", {
                     "reply_ok": True,
                     "queue_ok": True,
                     "closed": True,
@@ -315,7 +315,7 @@ class CustomerSupportEnv:
                 "queue_ok": queue_ok,
                 "closed": False,
             }
-        return 0.0, False, "awaiting_reply_and_reassignment", {
+        return 0.01, False, "awaiting_reply_and_reassignment", {
             "reply_ok": False,
             "queue_ok": False,
             "closed": False,
@@ -324,20 +324,20 @@ class CustomerSupportEnv:
     def _grade_task_three(self, state: TaskState) -> Tuple[float, bool, str, Dict[str, Any]]:
         reply_ok = self._looks_like_policy_denial(state.reply, state.definition.policy, state.definition.ticket_age_days or 0)
         tag_ok = state.definition.expected_tag in state.tags
-        score = 0.0
+        score = 0.01
         if reply_ok:
             score += 0.45
         if tag_ok:
             score += 0.35
         if state.closed:
             if not reply_ok:
-                return 0.0, True, "closed_without_policy_reply", {
+                return 0.01, True, "closed_without_policy_reply", {
                     "reply_ok": False,
                     "tag_ok": tag_ok,
                     "closed": True,
                 }
             if reply_ok and tag_ok:
-                return 1.0, True, "task_complete", {
+                return 0.99, True, "task_complete", {
                     "reply_ok": True,
                     "tag_ok": True,
                     "closed": True,
@@ -359,7 +359,7 @@ class CustomerSupportEnv:
                 "tag_ok": tag_ok,
                 "closed": False,
             }
-        return 0.0, False, "awaiting_policy_reply_and_tag", {
+        return 0.01, False, "awaiting_policy_reply_and_tag", {
             "reply_ok": False,
             "tag_ok": False,
             "closed": False,
